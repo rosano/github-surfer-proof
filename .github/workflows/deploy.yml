@@ -17,4 +17,4 @@ jobs:
         run: npm -g install @cloudron/surfer
 
       - name: Upload
-        run: surfer deploy . --server "$SURFER_HOST" --username "${{ secrets.SURFER_USER }}" --password "${{ secrets.SURFER_TOKEN }}" --site-name "${{ secrets.SURFER_SITE }}"
+        run: surfer deploy . --server "${{ secrets.SURFER_HOST }}" --username "${{ secrets.SURFER_USER }}" --password "${{ secrets.SURFER_TOKEN }}" --site-name "${{ secrets.SURFER_SITE }}"
