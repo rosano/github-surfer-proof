@@ -1,0 +1,25 @@
+name: Deploy
+
+on: [push]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: deploy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+
+      - name: Install Surfer
+        run: npm -g install @cloudron/surfer
+
+      - name: Upload
+        env:
+          SURFER_USER: ${{ secrets.SURFER_USER }}
+          SURFER_TOKEN: ${{ secrets.SURFER_TOKEN }}
+          SURFER_HOST: ${{ secrets.SURFER_HOST }}
+          SURFER_SITE: ${{ secrets.SURFER_SITE }}
+        run: surfer deploy . --server "$SURFER_HOST" --username "$SURFER_USER" --password "$SURFER_TOKEN" --site-name "$SURFER_SITE"
